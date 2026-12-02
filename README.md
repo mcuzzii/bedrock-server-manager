@@ -1,3 +1,7 @@
+# Minecraft Bedrock Server Manager
+
+This project provides a system to provision and manage Minecraft Bedrock servers using Endstone with the XUIDforward plugin to combat the bug wherein BDS fails to register player identities.
+
 ## Make a Playit Agent
 
 ```bash
