@@ -37,7 +37,7 @@ require_token() {
 setup_playit() {
     require_token
 
-    PLAYIT_SECRET_KEY="$TOKEN" docker compose run --rm --no-deps \
+    docker compose run --rm --no-deps \
         -e TOKEN="$TOKEN" \
         setup-playit-tool
 
