@@ -2,7 +2,7 @@
 
 A shell-based interface for provisioning and managing Minecraft Bedrock servers using Docker Compose, Endstone, Waterdog, and Playit.
 
-The provisioner uses a POSIX-compatible shell script (`server.sh`) instead of Make, allowing the same commands to work across macOS, Linux, and Windows environments with a compatible shell.
+The provisioner uses a POSIX-compatible shell script (`server.sh`) allowing the same commands to work across macOS, Linux, and Windows environments with a compatible shell.
 
 ## Requirements
 
@@ -12,7 +12,6 @@ The provisioner uses a POSIX-compatible shell script (`server.sh`) instead of Ma
   - **macOS:** Built-in `sh`
   - **Linux:** `sh`
   - **Windows:** Git Bash or WSL
-- A valid Playit secret key when provisioning or configuring Playit
 
 ## Usage
 
@@ -30,6 +29,32 @@ To display available commands:
 sh server.sh
 ```
 
+## Server Setup Guide
+
+Begin the creation of a Playit agent on the [Playit website](https://playit.gg) by choosing the Docker setup when prompted on the agent wizard. Give the agent any name, create the agent, and copy the secret key on the displayed Docker command. Run the following command with the given `playit-secret-key`:
+
+```sh
+TOKEN=<playit-secret-key> sh server.sh setup-playit
+```
+
+This agent provisions and manages the respective tunnels needed to publish the servers' addresses (one tunnel per server). A single agent can manage multiple tunnels, so only one Playit agent needs to be created even for setting up multiple servers.
+
+To set up a server, create a tunnel under the same Playit agent hosting a Minecraft Bedrock server with WaterdogPE. Choose a `server-name` to refer to this server throughout the following instructions.
+1. On the tunnel setup wizard, choose the Playit agent created from the previous instructions to host the tunnel.
+2. Choose the Minecraft Bedrock server option indicating support for WaterdogPE.
+3. Give the tunnel any name.
+4. Configure how Playit reaches the server by changing the computer address field from `127.0.0.1` to `server-name`. Keep the default port (`19132`).
+5. Choose any available routing location (global anycast for free Playit users).
+6. Once created, open the Origin Configuration tab on the tunnel dashboard, copy the given NetherNet token (`nethernet-token`), and run the following command:
+
+```sh
+NAME=<server-name> TOKEN=<nethernet-token> sh server.sh create-server
+```
+
+This creates the Minecraft server with the default settings and connects it to the tunnel. On Minecraft Bedrock, join the server through the displayed IP address and port on the Playit tunnel dashboard. On iOS devices, it may be necessary to add DNS servers `1.1.1.1` and `8.8.8.8` on the current Wi-Fi connection to prevent in-app `invalid server address` errors.
+
+Use the same `server-name` to refer to this server for all other commands. To create the server with different settings, refer to the Configuration section below.
+
 ## Commands
 
 ### `setup-playit`
@@ -45,7 +70,7 @@ TOKEN=<playit-secret-key> sh server.sh setup-playit
 Creates and provisions a new Minecraft Bedrock server.
 
 ```sh
-NAME=<server-name> TOKEN=<playit-secret-key> sh server.sh create-server
+NAME=<server-name> TOKEN=<nethernet-token> sh server.sh create-server
 ```
 
 This command:
@@ -55,7 +80,7 @@ This command:
 3. Validates the generated Docker Compose configuration.
 4. Starts the Endstone service.
 5. Runs the server preparation service.
-6. Recreates the Endstone service.
+6. Recreates the Endstone service to install the Xuidforward plugin.
 7. Starts the corresponding Playit and Waterdog services.
 8. Displays the resulting service status.
 
@@ -127,8 +152,8 @@ The `create-server` command supports the following environment variables.
 Environment variables can be supplied inline when invoking the script:
 
 ```sh
-NAME=reicuzzy-smp \
-TOKEN=<playit-secret-key> \
+NAME=<server-name> \
+TOKEN=<nethernet-token> \
 DIFFICULTY=hard \
 GAMEMODE=survival \
 MAX_PLAYERS=30 \
@@ -150,16 +175,6 @@ The script uses POSIX shell syntax and does not require GNU Make, Bash-specific 
 
 On Windows, Docker CLI and Docker Compose must be accessible from the shell being used.
 
-### Line endings
-
-To maintain compatibility across operating systems, configure Git to preserve LF line endings for shell scripts.
-
-Add the following to `.gitattributes`:
-
-```gitattributes
-*.sh text eol=lf
-```
-
 ## Notes
 
 - The provisioner requires Docker Compose V2, invoked as `docker compose`.
@@ -167,4 +182,3 @@ Add the following to `.gitattributes`:
 - `start` and `stop` operate on the entire Compose project.
 - `start-server` and `stop-server` operate on the specified server's associated services.
 - The `create-server` command requires both `NAME` and `TOKEN`.
-- Keep Playit secret keys out of version control. Store persistent secrets in an appropriately protected `.env` file where supported by your Compose configuration.
