@@ -117,7 +117,7 @@ The `create-server` command supports the following environment variables.
 | `TICK_DISTANCE` | `4` | Simulation distance |
 | `ALLOW_CHEATS` | `false` | Enable cheats |
 | `ALLOW_LIST` | `false` | Enable the player allowlist |
-| `PLAYER_IDLE_TIMEOUT` | `30` | Player idle timeout in minutes |
+| `PLAYER_IDLE_TIMEOUT` | `0` | Player idle timeout in minutes |
 | `DEFAULT_PLAYER_PERMISSION_LEVEL` | `member` | Default player permission level |
 | `TEXTUREPACK_REQUIRED` | `false` | Require players to use the server texture pack |
 | `CONTENT_LOG_FILE_ENABLED` | `false` | Enable content logging |
