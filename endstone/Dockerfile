@@ -1,5 +1,5 @@
 
-FROM endstone/endstone:0.11.15
+FROM endstone/endstone:latest
 
 USER root
 

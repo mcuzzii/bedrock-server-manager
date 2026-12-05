@@ -77,8 +77,8 @@ TEMPLATES = {
         "platform": "linux/amd64",
         "container_name": "__NAME__",
         "environment": {
-            "PUID": "1000",
-            "PGID": "1000",
+            "PUID": "0",
+            "PGID": "0",
             "TZ": "Asia/Manila",
         },
         "volumes": [
