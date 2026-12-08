@@ -1,4 +1,5 @@
 data/
+exports/
 waterdog/
 __pycache__/
 *.py[cod]

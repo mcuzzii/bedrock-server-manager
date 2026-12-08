@@ -34,6 +34,11 @@ require_token() {
     [ -n "${TOKEN:-}" ] || die "Specify TOKEN=<secret-key>"
 }
 
+is_running() {
+    require_name
+    docker ps --format '{{.Names}}' | grep -q "^${NAME}$"
+}
+
 setup_playit() {
     require_token
 
@@ -105,12 +110,31 @@ stop() {
 
 start_server() {
     require_name
+    if is_running; then
+        echo "$NAME is already running."
+        return 0
+    fi
     docker compose up -d playit "$NAME-waterdog"
 }
 
 stop_server() {
     require_name
+    if ! is_running; then
+        echo "$NAME is not running."
+        return 0
+    fi
     docker compose stop "$NAME-waterdog" "$NAME"
+}
+
+export_world() {
+    require_name
+    if is_running; then
+        echo "$NAME is still running. Server must be stopped first before exporting."
+        return 0
+    fi
+    docker compose run --rm --no-deps \
+        -e NAME="$NAME" \
+        export-tool
 }
 
 usage() {
@@ -125,6 +149,7 @@ Commands:
     stop            Stop all Compose services
     start-server    Start Playit and a specific server's Waterdog
     stop-server     Stop a specific server and its Waterdog
+    export          Exports the server's world into the exports folder
 
 Configuration environment variables:
     NAME
@@ -164,6 +189,9 @@ case "${1:-}" in
         ;;
     stop-server)
         stop_server
+        ;;
+    export-world)
+        export_world
         ;;
     *)
         usage
