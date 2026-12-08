@@ -128,6 +128,14 @@ Stops the Waterdog and Bedrock services associated with a specific server.
 NAME=<server-name> sh server.sh stop-server
 ```
 
+### `export-world`
+
+Exports the server world into `/exports/<server-name>` as a compressed `.mcworld` file ready for import as a single player world.
+
+```sh
+NAME=<server-name> sh server.sh export-world
+```
+
 ## Configuration
 
 The `create-server` command supports the following environment variables.
