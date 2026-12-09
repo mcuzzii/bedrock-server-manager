@@ -36,8 +36,8 @@ services:
     networks:
     - minecraft
     dns:
-      - 1.1.1.1
-      - 8.8.8.8
+    - 1.1.1.1
+    - 8.8.8.8
 
 networks:
   minecraft:
