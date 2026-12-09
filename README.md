@@ -51,7 +51,7 @@ To set up a server, create a tunnel under the same Playit agent hosting a Minecr
 NAME=<server-name> TOKEN=<nethernet-token> sh server.sh create-server
 ```
 
-This creates the Minecraft server with the default settings and connects it to the tunnel. On Minecraft Bedrock, join the server through the displayed IP address and port on the Playit tunnel dashboard. On iOS devices, it may be necessary to add DNS servers `1.1.1.1` and `8.8.8.8` on the current Wi-Fi connection to prevent in-app `invalid server address` errors.
+This creates the Minecraft server with the default settings and connects it to the tunnel. On Minecraft Bedrock, join the server through the displayed IP address and port on the Playit tunnel dashboard. On devices where users play on the server, it may be necessary to add DNS servers `1.1.1.1` and `8.8.8.8` on the current Wi-Fi connection to prevent in-app `invalid server address` errors. On a personal hotspot or cellular data connection, this may be necessary as well, so the users might need to install an app that configures a VPN profile with the DNS servers.
 
 Use the same `server-name` to refer to this server for all other commands. To create the server with different settings, refer to the Configuration section below.
 
